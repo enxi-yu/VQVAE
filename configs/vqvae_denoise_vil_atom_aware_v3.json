@@ -1,0 +1,67 @@
+{
+    "seed": 42,
+    "data": {
+        "train_h5": "./data/vil_training.h5",
+        "val_h5": "./data/vil_val.h5",
+        "batch_size": 16,
+        "num_workers": 0,
+        "max_train_frames": 50000,
+        "max_val_frames": 2000
+    },
+    "model": {
+        "in_channels": 1,
+        "hid_channels_1": 128,
+        "hid_channels_2": 512,
+        "out_channels": 256,
+        "down_samples": 3,
+        "num_groups": 16,
+        "num_atoms": 512,
+        "num_dims": 256,
+        "beta": 0.25
+    },
+    "perturbations": {
+        "choices": [
+            {"type": "clean"},
+            {"type": "random_relative", "ratio": 0.01, "percent": 1},
+            {"type": "random_relative", "ratio": 0.05, "percent": 1},
+            {"type": "random_relative", "ratio": 1.0, "percent": 1},
+            {"type": "random_relative", "ratio": 0.01, "percent": 2},
+            {"type": "random_relative", "ratio": 0.05, "percent": 2},
+            {"type": "random_relative", "ratio": 1.0, "percent": 2},
+            {"type": "gaussian", "sigma": 0.5},
+            {"type": "gaussian", "sigma": 1.0}
+        ],
+        "weights": [1, 1, 1, 1, 1, 1, 1, 2, 2]
+    },
+    "patch_training": {
+        "enabled": true,
+        "loss_type": "atom_margin",
+        "sizes": [8, 16, 32],
+        "percents": [5.0, 10.0, 20.0],
+        "switch_margin": 0.00001,
+        "preserve_margin": 0.00001,
+        "weight": 2.0,
+        "outside_weight": 0.5,
+        "atom_noise_weight": 1.0
+    },
+    "validation_perturbations": [
+        {"name": "relative_pm1_selected_1pct", "type": "random_relative", "ratio": 0.01, "percent": 1, "reference_consistency": 0.9988},
+        {"name": "relative_pm1_selected_5pct", "type": "random_relative", "ratio": 0.05, "percent": 1, "reference_consistency": 0.9969},
+        {"name": "relative_pm1_selected_100pct", "type": "random_relative", "ratio": 1.0, "percent": 1, "reference_consistency": 0.9852},
+        {"name": "relative_pm2_selected_1pct", "type": "random_relative", "ratio": 0.01, "percent": 2, "reference_consistency": 0.9977},
+        {"name": "relative_pm2_selected_5pct", "type": "random_relative", "ratio": 0.05, "percent": 2, "reference_consistency": 0.9939},
+        {"name": "relative_pm2_selected_100pct", "type": "random_relative", "ratio": 1.0, "percent": 2, "reference_consistency": 0.9707},
+        {"name": "gaussian_sigma0_5", "type": "gaussian", "sigma": 0.5, "reference_consistency": 0.9165},
+        {"name": "gaussian_sigma1", "type": "gaussian", "sigma": 1.0, "reference_consistency": 0.8577},
+        {"name": "gaussian_sigma2", "type": "gaussian", "sigma": 2.0, "reference_consistency": 0.7701}
+    ],
+    "train": {
+        "pretrained_checkpoint": "./model300 (1).pt",
+        "lr": 0.000001,
+        "epochs": 1,
+        "recon_loss": "l1",
+        "vq_weight": 1.0,
+        "consistency_weight": 0.5,
+        "save_path": "./results/vqvae_atom_aware_v3"
+    }
+}
